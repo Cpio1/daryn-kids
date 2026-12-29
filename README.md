@@ -40,7 +40,7 @@ npm run typecheck    # проверка TypeScript
 | Телефон, WhatsApp, Instagram, адрес, часы работы, координаты карты | `src/data/site.ts` |
 | Группы (название, возраст, язык обучения) | `src/data/site.ts` → `groups` |
 | Все тексты интерфейса на казахском и русском | `src/i18n/translations.ts` |
-| Документы | `src/data/documents.ts` |
+| Ссылка на папку с документами | `src/data/documents.ts` |
 | Логотип | `src/components/Logo.tsx` (`LOGO_SRC`) и `src/app/icon.svg` (favicon) |
 
 ## Медиафайлы
@@ -72,20 +72,8 @@ npm run typecheck    # проверка TypeScript
 положите новый файл с тем же именем в `public/mascots/` и обновите его размеры в `src/components/Mascot.tsx` (`SIZES`).
 
 ### Документы
-1. Положите PDF или изображение в `public/documents/`.
-2. Добавьте запись в `src/data/documents.ts`:
-
-```ts
-{
-  id: "license-1",
-  category: "licenses",           // licenses | founding | other
-  type: "pdf",                    // pdf | image | drive | link
-  title: { kk: "Лицензия", ru: "Лицензия" },
-  href: "/documents/license.pdf", // или ссылка на Google Drive (type: "drive")
-},
-```
-
-Для PDF и изображений появятся кнопки «Открыть» и «Скачать», для Google Drive и ссылок — «Открыть».
+Кнопка в разделе «Документы» открывает папку в Облаке Mail.ru. Документы добавляйте в эту папку,
+а ссылку на неё меняйте в `src/data/documents.ts` (`documentsFolderUrl`).
 
 ### Логотип
 Положите файл в `public/images/logo.svg` (или `.png`) и укажите путь в `LOGO_SRC` в `src/components/Logo.tsx`.
