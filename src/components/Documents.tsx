@@ -3,12 +3,13 @@
 import { Download, ExternalLink, FileImage, FileText, FolderOpen, HardDrive, Link2, ScrollText, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { documentCategories, documents, type DocumentCategory, type DocumentType } from "@/data/documents";
+import { documentCategories, documents, documentsFolderUrl, type DocumentCategory, type DocumentType } from "@/data/documents";
 import { Reveal, SectionHeading } from "./ui";
 import { Flower, Heart, Shape, Sparkle } from "./decor/Decor";
 import type { ShapeName } from "./decor/shapes";
 import { Mascot } from "./Mascot";
 import { asset } from "@/lib/basePath";
+import { btnPrimary } from "@/lib/styles";
 
 /** Карточки-«папки»: у каждой своя вкладка, цвет и фигурный бейдж. */
 const CATEGORY_STYLE: Record<
@@ -44,6 +45,18 @@ export function Documents() {
           className="absolute -top-[84px] right-3 h-[80px] sm:-top-[100px] sm:right-6 sm:h-[96px] lg:right-[4%] lg:-top-2 lg:h-[150px]"
         />
         <SectionHeading id="documents-title" eyebrow={t.documents.eyebrow} title={t.documents.title} text={t.documents.text} eyebrowClass="bg-lavender" />
+
+        <Reveal className="mt-7 flex justify-center">
+          <a
+            href={documentsFolderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${btnPrimary} min-h-14 px-7 text-base`}
+          >
+            <FolderOpen className="h-5 w-5 shrink-0" aria-hidden />
+            {t.documents.viewAll}
+          </a>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-5 lg:mt-14 lg:gap-6">
           {documentCategories.map((cat, ci) => {
