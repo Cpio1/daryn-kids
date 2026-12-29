@@ -1,11 +1,11 @@
 /**
- * Префикс сайта (например "/daryn-kids" на GitHub Pages, "" локально).
- * Значение подставляется при сборке из NEXT_PUBLIC_BASE_PATH.
+ * Префикс сайта. Сайт работает из корня домена darynbk.edu.kz, поэтому префикс пустой.
+ * Если сайт когда-нибудь переедет в подкаталог, задайте такое же значение basePath в next.config.ts.
  */
-export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+export const BASE_PATH: string = "";
 
 /**
- * Путь к файлу из папки public/ с учётом basePath.
+ * Путь к файлу из папки public/.
  * Внешние ссылки (https://, mailto:, tel:, //cdn…) и якоря возвращаются без изменений.
  */
 export function asset(path: string): string {

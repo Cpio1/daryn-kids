@@ -16,7 +16,7 @@
 public/mascots/
 
 Пример пути на сайте: /mascots/01_hero.png
-Для GitHub Pages используйте basePath /daryn-kids, как в настройках проекта.
+Сайт работает из корня домена darynbk.edu.kz, basePath не нужен.
 
 Движение на сайте можно реализовать через лёгкую CSS-анимацию (float, wave).
 Это статические PNG, а не готовые GIF.

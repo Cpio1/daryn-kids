@@ -9,8 +9,8 @@ export type Localized = Record<Lang, string>;
 
 export const site = {
   brand: "Daryn",
-  /** Адрес сайта без basePath (домен). На GitHub Pages: https://cpio1.github.io */
-  url: "https://cpio1.github.io",
+  /** Адрес сайта. После включения HTTPS в GitHub Pages замените на https:// */
+  url: "http://darynbk.edu.kz",
 
   phone: {
     display: "+7 747 403 45 41",

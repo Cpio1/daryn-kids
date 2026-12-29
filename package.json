@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "NEXT_PUBLIC_BASE_PATH=/daryn-kids next build",
     "preview": "python3 -m http.server 4173 --directory out",
     "typecheck": "tsc --noEmit"
   },

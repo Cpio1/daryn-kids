@@ -35,13 +35,14 @@ jobs:
         run: npm ci
 
       - name: Build static site
-        env:
-          NEXT_PUBLIC_BASE_PATH: /daryn-kids
         run: npm run build
 
       - name: Verify export
         run: |
           test -f out/index.html || { echo "::error::out/index.html not found"; exit 1; }
+          test "$(tr -d '[:space:]' < out/CNAME)" = "darynbk.edu.kz" || { echo "::error::out/CNAME is missing or wrong"; exit 1; }
+          grep -q '"/_next/static/[^"]*\.css"' out/index.html || { echo "::error::CSS is not served from /_next/"; exit 1; }
+          if grep -q '/daryn-kids/' out/index.html; then echo "::error::out/index.html contains the /daryn-kids/ prefix"; exit 1; fi
           test -f out/.nojekyll || touch out/.nojekyll
           ls -la out
 
